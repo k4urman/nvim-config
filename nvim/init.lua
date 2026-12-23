@@ -63,9 +63,7 @@ require("lazy").setup({
         "lervag/vimtex",
         lazy = false,
         config = function()
-            vim.g.vimtex_view_method = "general"
-            vim.g.vimtex_view_general_viewer = "C:/Users/manin/AppData/Local/Programs/SumatraPDF/SumatraPDF.exe"
-            vim.g.vimtex_view_general_options = "-reuse-instance -forward-search @tex @line @pdf"
+            vim.g.vimtex_view_method = "zathura"
             vim.g.vimtex_compiler_method = "latexmk"
             vim.g.vimtex_compiler_latexmk = {
                 build_dir = "build",
@@ -79,10 +77,6 @@ require("lazy").setup({
                     "-shell-escape",
                 },
             }
-            -- Set SumatraPDF viewer path (adjust if installed elsewhere)
-            vim.g.vimtex_view_general_viewer = "SumatraPDF"
-            vim.g.vimtex_view_general_options = [[-reuse-instance -forward-search @tex @line @pdf]]
-
             vim.api.nvim_create_autocmd("FileType", {
                 pattern = "tex",
                 callback = function()
@@ -93,18 +87,28 @@ require("lazy").setup({
         end,
     },
 
+
+
     -- Treesitter
     {
         "nvim-treesitter/nvim-treesitter",
+        branch = "main",
+        lazy = false,
         build = ":TSUpdate",
         config = function()
-            require("nvim-treesitter.configs").setup({
-                ensure_installed = { "lua", "python", "cpp", "latex", "markdown" },
-                highlight = { enable = true },
-                indent = { enable = true },
+            require("nvim-treesitter").install({ "lua", "python", "cpp", "markdown" })
+
+            vim.api.nvim_create_autocmd("FileType", {
+                pattern = { "lua", "python", "cpp", "markdown" },
+                callback = function()
+                    vim.treesitter.start()
+                    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end,
             })
         end,
     },
+
+
 
 
 -- LSP
@@ -146,7 +150,7 @@ require("lazy").setup({
         -- LaTeX (texlab full path)
         vim.lsp.config.texlab = {
             default_config = {
-                cmd = { "C:/Users/manin/Downloads/texlab/texlab.exe" }, -- full path to texlab.exe
+                cmd = { "texlab" }, -- full path to texlab.exe
                 filetypes = { "tex", "bib" },
                 root_markers = { ".git", ".latexmkrc" },
             },
@@ -231,4 +235,3 @@ vim.api.nvim_create_autocmd("FileType", {
         vim.opt_local.spelllang = "en_us"
     end,
 })
-
