@@ -19,7 +19,7 @@ Before installing this configuration, ensure you have the following installed:
 * **PDF Viewer** (e.g., Zathura, Skim, or SumatraPDF) configured for inverse/forward search
 * **ripgrep** & **fd** (recommended for fast fuzzy finding)
 
-## 🚀 Installation
+## Installation
 
 Because this repository stores the configuration inside an `nvim/` subdirectory, you can clone the repository and copy or symlink the `nvim` folder into your system's configuration path.
 
